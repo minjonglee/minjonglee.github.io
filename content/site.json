@@ -1,10 +1,10 @@
 {
-  "siteTitle": "Min Jong Lee · Device Physics and Reliability",
+  "siteTitle": "Min Jong Lee · Interface and Device Physics",
   "baseUrl": "https://minjonglee.github.io/",
   "themeColor": "#fafaf8",
   "favicon": "favicon.svg",
   "socialPreview": "/assets/social-preview.png",
-  "socialPreviewAlt": "Min Jong Lee — From Interface Physics to Reliable Electronic Systems",
+  "socialPreviewAlt": "Min Jong Lee — Interface and device physics for emerging electronics",
   "navigation": [
     {
       "label": "About",
@@ -74,8 +74,8 @@
   "seoPages": [
     {
       "file": "index.html",
-      "title": "From Interface Physics to Reliable Electronic Systems",
-      "description": "Min Jong Lee connects memory device physics and reliability with neuromorphic hardware, semiconductor interfaces, and emerging electronic systems."
+      "title": "Interface and Device Physics for Emerging Electronics",
+      "description": "Min Jong Lee studies how interfaces, defects, and charge transport govern memory-device operation and reliability, connecting electrical characterization with array-level validation."
     },
     {
       "file": "about.html",
@@ -85,7 +85,7 @@
     {
       "file": "research.html",
       "title": "Research",
-      "description": "Min Jong Lee studies memory device physics and reliability, connected computing hardware, semiconductor interfaces, and flexible electronic platforms."
+      "description": "Min Jong Lee studies interface and defect physics, memory reliability, thin-film electronics, and device-to-array validation through published device research."
     },
     {
       "file": "projects.html",

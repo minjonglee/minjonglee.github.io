@@ -4,7 +4,14 @@ const editorialLink=(href,text,extra='')=>`<a class="editorial-link" href="${e(h
 const sectionHead=(kicker,headline,id)=>`<div class="editorial-heading"><p class="eyebrow">${e(kicker)}</p><h2 id="${e(id)}">${e(headline)}</h2></div>`;
 const researchTabs=file=>sectionTabs([{label:'Overview',href:'research.html'},{label:'Projects',href:'projects.html'}],file,'Research sections');
 const areaImage=item=>`<figure class="editorial-area-image"><img src="${e(item.image)}" alt="${e(item.alt)}" width="1536" height="960" loading="lazy" decoding="async"></figure>`;
-const areaCard=(item,tier,anchor,aliases=[])=>`<article class="editorial-area-card" id="${e(anchor)}">${aliases.map(id=>`<span class="anchor-target" id="${e(id)}"></span>`).join('')}${areaImage(item)}<div class="editorial-area-copy"><p class="area-type">${tier==='core'?'Core research':'Connected platform'}</p><h4>${e(item.title)}</h4><p>${e(item.description)}</p></div></article>`;
+const areaCard=(d,item,tier,anchor,aliases=[])=>{
+  const papers=(item.papers??[]).map(id=>{
+    const paper=d.publications.find(entry=>entry.id===id);
+    if(!paper) throw new Error(`Missing research-area paper: ${id}`);
+    return `<a href="publications.html#${e(id)}">${e(paper.journalName||paper.journal)} · ${e(paper.year)}</a>`;
+  }).join(' · ');
+  return `<article class="editorial-area-card" id="${e(anchor)}">${aliases.map(id=>`<span class="anchor-target" id="${e(id)}"></span>`).join('')}${areaImage(item)}<div class="editorial-area-copy"><p class="area-type">${tier==='core'?'Core research':'Connected platform'}</p><h4>${e(item.title)}</h4><p>${e(item.description)}</p><p class="editorial-area-question"><strong>Research question</strong> ${e(item.question||'')}</p><details class="editorial-area-details"><summary>Methods and evidence</summary><dl><div><dt>Approach</dt><dd>${e(item.approach||'')}</dd></div><div><dt>Published evidence</dt><dd>${e(item.evidence||'')}</dd></div><div><dt>Why it matters</dt><dd>${e(item.relevance||'')}</dd></div><div><dt>Next question</dt><dd>${e(item.future||'')}</dd></div></dl>${papers?`<p class="editorial-area-papers">Representative publications: ${papers}</p>`:''}</details></div></article>`;
+};
 
 export function home(d) {
   const page=d.pages.home;
@@ -40,6 +47,7 @@ export function home(d) {
   <section class="editorial-section shell home-research" id="research" aria-labelledby="home-research-title">
     ${sectionHead(page.research.title,page.research.headline,'home-research-title')}
     <div class="editorial-research-groups">${researchGroups}</div>
+    ${page.research.method?`<p class="home-research-method">${e(page.research.method)}</p>`:''}
     ${editorialLink('research.html','Research in Depth')}
   </section>
   <section class="editorial-section editorial-work-section" id="featured" aria-labelledby="home-work-title"><div class="shell">
@@ -58,8 +66,13 @@ export function home(d) {
 export function research(d) {
   const page=d.pages.research;
   const introImage=scientificVisual(page.hero.image,page.hero.alt,{label:page.hero.caption,className:'research-hero-visual',position:page.hero.imagePosition});
-  const core=[areaCard(page.areas.core,'core','memory'),...page.areas.connected.filter(item=>item.tier==='core').map(item=>areaCard(item,'core',item.anchor,item.anchor==='neuromorphic'?['chiral-memory']:[]))].join('');
-  const connected=[...page.areas.connected.filter(item=>item.tier!=='core').map(item=>areaCard(item,'connected',item.anchor)),areaCard(page.areas.platform,'connected','flexible',['platforms','optoelectronics','foundations'])].join('');
+  const core=[areaCard(d,page.areas.core,'core','memory'),...page.areas.connected.filter(item=>item.tier==='core').map(item=>areaCard(d,item,'core',item.anchor,item.anchor==='neuromorphic'?['chiral-memory']:[]))].join('');
+  const connected=[...page.areas.connected.filter(item=>item.tier!=='core').map(item=>areaCard(d,item,'connected',item.anchor)),areaCard(d,page.areas.platform,'connected','flexible',['platforms','optoelectronics','foundations'])].join('');
+  const methods=(page.expertise??[]).map(item=>{
+    const paper=d.publications.find(entry=>entry.id===item.paper);
+    if(!paper) throw new Error(`Missing technical-expertise paper: ${item.paper}`);
+    return `<article class="research-method"><h3>${e(item.title)}</h3><p>${e(item.problem)}</p><p class="research-method-approach">${e(item.approach)}</p><a href="publications.html#${e(paper.id)}">Evidence: ${e(paper.journalName||paper.journal)} · ${e(paper.year)}</a></article>`;
+  }).join('');
   const contributions=(page.selectedContributions??[]).map(id=>{
     const item=d.researchProjects.find(project=>project.id===id);
     if(!item) throw new Error(`Missing selected research contribution: ${id}`);
@@ -76,6 +89,7 @@ ${introImage?`<div class="shell research-hero-image">${introImage}</div>`:''}
     <div class="editorial-area-group"><h3>Core research</h3><div class="editorial-area-grid">${core}</div></div>
     <div class="editorial-area-group"><h3>Connected research platforms</h3><div class="editorial-area-grid">${connected}</div></div>
   </section>
+  ${methods?`<section class="editorial-section shell research-expertise" id="methods" aria-labelledby="methods-title">${sectionHead('Technical Expertise','Methods tied to device questions.','methods-title')}<p class="editorial-intro">Methods represented in first-author and collaborative studies. Individual roles are documented in Projects.</p><div class="research-method-list">${methods}</div><p class="research-method-note">Independent project leadership: Principal Investigator, Doctoral Research Support Program (2026–present). Industry–academic participation is documented in <a href="projects.html">Projects</a>; future research questions appear below.</p></section>`:''}
   <section class="editorial-section shell editorial-contributions" id="selected-contributions" aria-labelledby="selected-contributions-title">
     ${sectionHead('Selected Research Contributions','Mechanisms tested in devices and arrays.','selected-contributions-title')}
     <div class="editorial-contribution-list">${contributions}</div>

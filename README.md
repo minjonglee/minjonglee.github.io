@@ -9,7 +9,7 @@ This is a static HTML, CSS, and JavaScript site. The editable source is JSON in 
 | Main menu | Page | Contents |
 |---|---|---|
 | About | `about.html` | Portrait, biography, education, and honors; distinct experience appears when added |
-| Research | `research.html` | Core memory physics, connected computing and interface work, future direction; **Projects** tab opens `projects.html` |
+| Research | `research.html` | Four question-led areas, methods tied to publications, selected contributions, and future directions; **Projects** tab opens `projects.html` |
 | Publications | `publications.html` | **Papers** and **Patents**; **Conferences** appears when a verified record exists |
 | Activities | `activities.html` | Date-sorted awards, research highlights, and media archive; Gallery appears when a cleared photograph is added |
 | CV | `cv.html` | Public web CV and PDF download |
@@ -35,7 +35,7 @@ The generated `.pages.yml` preserves the existing record fields. Regenerate it a
 
 The Home and Research overview text is edited in **Site Settings → Home page** and **Research → Research page text**. Home presents four short research areas and exactly two Advanced Materials studies, chosen in the Home page editor under **Research Work → Featured research**. The editorial titles and summaries there are separate from the official titles, author lists, and metadata in **Publications → Papers**. Awards and media coverage remain on Activities. Research Area and case-study records are retained for project relationships and historical detail; changing their older homepage fields does not change the new overview.
 
-The Home page editor controls the Home introduction, research area list, two featured studies, and outlook. Contact details appear in the shared footer and are edited under Site Settings and About → Profile. The Research page editor controls the Research introduction, four areas and their images, and future outlook. The Projects page editor can hide case studies. A single case study expands within its related project; two or more appear in a separate section. Empty gallery and conference sections are omitted automatically.
+The Home page editor controls the Home introduction, research area list, short methods statement, two featured studies, and outlook. Contact details appear in the shared footer and are edited under Site Settings and About → Profile. The Research page editor controls the Research introduction, four areas, their scientific questions and evidence, the Technical Expertise list, and future outlook. Each area has a concise visible question and collapsible methods, evidence, relevance, representative papers, and next question. Technical Expertise describes methods documented in authored work; it does not claim that every measurement was performed independently. The Projects page editor can hide case studies. A single case study expands within its related project; two or more appear in a separate section. Empty gallery and conference sections are omitted automatically.
 
 ### Replace images in Pages CMS
 
@@ -51,7 +51,7 @@ Upload to the relevant image field and fill in its alternative text. Captions an
 | Project | **Research → Projects**: image, image alt, image caption, crop focus | 1600 × 900 px (16:9) |
 | Activity and Gallery | **Activities → News & Media**: thumbnail, alt, cover/contain fit, crop focus, detail images and captions; **Gallery**: image, alt, caption, crop focus, date, category, URL | 1600 × 1000 px (activity); 1200 × 900 px (gallery) |
 
-The Home hero retains one labeled concept image. The two Home research features use separate conceptual scientific artworks in `assets/artwork/`; the images do not represent experiments or measurement plots. The four Research overview images supplied for this update are stored in `assets/images/research/`. Source photographs and press graphics used by Activities are local files under `assets/images/activities/`. See `docs/IMAGE_ASSETS.md` for the asset list and provenance, and `docs/ARTWORK_PROMPTS.md` for the older artwork prompts.
+The Home hero uses the supplied semiconductor-themed image without a visible caption. The two Home featured studies use the supplied images already stored in `assets/artwork/`; they are visual context, not experimental plots. The four Research overview images are stored in `assets/images/research/`. Source photographs and press graphics used by Activities are local files under `assets/images/activities/`. See `docs/IMAGE_ASSETS.md` for the asset list and provenance, and `docs/ARTWORK_PROMPTS.md` for the older artwork prompts.
 
 ### Add a paper
 

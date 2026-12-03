@@ -49,9 +49,10 @@ for(const item of data.projects) {
   const html=pages.projects.split(`id="${section}"`)[1].split('</section>')[0];
   assert.ok(html.includes(`id="${item.id}"`),`project in wrong section: ${item.id}`);
 }
-for(const id of ['photonic-skin','flexible-fpcb','ald-electrodes-industry']) {
+assert.ok(!pages.projects.split('id="photonic-skin"')[1].split('</article>')[0].includes('project-summary'),'Title-repeating project summary remains');
+for(const id of ['flexible-fpcb','ald-electrodes-industry']) {
   const entry=pages.projects.split(`id="${id}"`)[1].split('</article>')[0];
-  assert.ok(!entry.includes('project-summary'),`title-repeating project summary remains: ${id}`);
+  assert.ok(entry.includes('Technical relevance:')&&entry.match(/Technical relevance:/g).length===1,`Industry project should show one concise technical focus: ${id}`);
 }
 for(const item of data.patents) {
   assert.ok(pages.patents.includes(`id="${item.id}"`),`patent missing: ${item.id}`);
@@ -113,8 +114,9 @@ const heroHtml=pages.index.split('class="home-hero shell"')[1].split('</section>
 assert.ok(heroHtml.includes('home-hero-device-physics-v1.jpg')&&!heroHtml.includes('<figcaption>')&&!heroHtml.includes('concept-device-layers.jpg'),'Home hero should use the supplied image without a caption');
 assert.ok(!pages.index.includes("Let's Explore What We Can Build.")&&!pages.index.includes('class="editorial-contact"'),'Home marketing CTA must be removed');
 assert.ok(pages.index.includes('research.html#neuromorphic')&&!pages.index.includes('research.html#chiral-memory'),'Home neuromorphic link must use the broader anchor');
-assert.ok(pages.index.includes('From Interface Physics to Reliable Electronic Systems.'));
-assert.ok(pages.index.includes('Different platforms. A common physics.'));
+assert.ok(pages.index.includes('Interface and Device Physics for Emerging Electronics.'));
+assert.ok(pages.index.includes('Interface control, measured across devices and arrays.'));
+assert.ok(pages.index.includes('I combine interface engineering, electrical measurements, and array-level evaluation'));
 const researchTitles=['Memory Device Physics &amp; Reliability','Neuromorphic Devices &amp; Array-Level Computing','Semiconductor Interfaces &amp; Oxide Electronics','Flexible, Stretchable &amp; Optoelectronic Devices'];
 const homeResearch=pages.index.split('class="editorial-research-groups"')[1].split('</section>')[0];
 assert.ok(researchTitles.every((title,index)=>homeResearch.includes(title)&&(index===0||homeResearch.indexOf(title)>homeResearch.indexOf(researchTitles[index-1]))),'Home research area order is incorrect');
@@ -134,10 +136,12 @@ assert.equal((featuredHtml.match(/>Explore All Publications<\/a>/g)||[]).length,
 assert.ok(pages.index.includes('Predictive Memory Reliability')&&pages.index.includes('Hardware-Aware Memory Computing')&&pages.index.includes('Integrated &amp; Adaptive Electronics'));
 assert.ok(pages.index.includes('mailto:minjong_lee@korea.ac.kr')&&pages.index.includes('Download CV')&&pages.index.includes('Google Scholar'));
 for(const banned of ['Three connected lines of inquiry','Additional evidence across platforms','Research expertise &amp; methods','Current Research &amp; Future Directions']) assert.ok(!pages.research.includes(banned),'Research retains redundant section: '+banned);
-const researchOrder=['Device Physics and Reliability Across Electronic Platforms.','id="expertise"','id="selected-contributions"','id="directions"','id="contributions"'].map(marker=>pages.research.indexOf(marker));
+const researchOrder=['Interface and Device Physics for Emerging Electronics.','id="expertise"','id="methods"','id="selected-contributions"','id="directions"','id="contributions"'].map(marker=>pages.research.indexOf(marker));
 assert.ok(researchOrder.every((position,index)=>position>=0&&(index===0||position>researchOrder[index-1])),'Research section order is incorrect');
 assert.equal((pages.research.match(/class="editorial-area-group"/g)||[]).length,2,'Research should separate core and connected areas');
 assert.equal((pages.research.match(/class="editorial-area-card"/g)||[]).length,4,'Research should show four matching area cards');
+assert.equal((pages.research.match(/class="editorial-area-details"/g)||[]).length,4,'Each research area should connect a question with methods and evidence');
+assert.equal((pages.research.match(/class="research-method"/g)||[]).length,4,'Technical expertise should connect methods with published evidence');
 assert.equal((pages.research.match(/class="editorial-contribution"/g)||[]).length,5,'Research should show five selected contributions');
 for(const id of data.pages.research.selectedContributions) assert.ok(pages.research.includes(`id="contribution-${id}"`)&&pages.projects.includes(`id="${id}"`),`Selected contribution missing: ${id}`);
 const contributionHtml=pages.research.split('id="selected-contributions"')[1].split('</section>')[0];

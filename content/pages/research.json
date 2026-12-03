@@ -1,8 +1,8 @@
 {
   "hero": {
     "kicker": "Research",
-    "title": "Device Physics and Reliability Across Electronic Platforms.",
-    "description": "I study how interfacial chemistry, defects, and electronic and ionic transport shape memory states, switching variation, and reliability. Published device and array studies test these mechanisms across several electronic platforms.",
+    "title": "Interface and Device Physics for Emerging Electronics.",
+    "description": "I ask how interfaces and defects shape charge transport, switching, variation, and reliability. Published studies connect controlled materials and electrical measurements to device and array behavior; current work investigates precision limits in ionic memory.",
     "image": "",
     "alt": "",
     "caption": "",
@@ -14,7 +14,13 @@
       "title": "Memory Device Physics & Reliability",
       "description": "Investigating how interfaces, defects, and charge transport govern memory switching, variability, and long-term stability.",
       "image": "assets/images/research/memory-probe-station.jpg",
-      "alt": "Microelectronic chip under probe needles"
+      "alt": "Microelectronic chip under probe needles",
+      "question": "Which interfacial and ionic processes set the precision and stability of a memory state?",
+      "approach": "Compare switching, trap-related response, retention, and read noise as interfaces and programming conditions change.",
+      "evidence": "A first-author hydrogen-bonded synapse study reported more than eightfold lower interfacial trap density and retention beyond 10⁴ s at 85 °C.",
+      "relevance": "Mechanism-led measurements help distinguish useful analog states from drift and device-to-device variation.",
+      "papers": ["paper-02", "paper-03"],
+      "future": "Current PI-led work tests how state-formation dynamics and low-frequency noise limit multilevel precision; results remain in development."
     },
     "connected": [
       {
@@ -23,21 +29,39 @@
         "anchor": "neuromorphic",
         "tier": "core",
         "image": "assets/images/research/neuromorphic-chip.jpg",
-        "alt": "Close view of a patterned microelectronic chip"
+        "alt": "Close view of a patterned microelectronic chip",
+        "question": "How does device-level analog behavior survive addressing and readout in an array?",
+        "approach": "Measure state separability and retention, then compare array readout with computing demonstrations.",
+        "evidence": "Published studies report a fabricated 7 × 7 crossbar and a separate PCB-integrated 7 × 7 array with ADC/FPGA readout.",
+        "relevance": "Array measurements expose errors that isolated device curves cannot show.",
+        "papers": ["paper-02", "paper-22"],
+        "future": "Study how read noise and device variation propagate through hardware-level computation."
       },
       {
         "title": "Semiconductor Interfaces & Oxide Electronics",
         "description": "Engineering molecular, thin-film, and oxide interfaces to study charge injection and device reliability.",
         "anchor": "interfaces",
         "image": "assets/images/research/semiconductor-interfaces.jpg",
-        "alt": "Patterned sample held beside laboratory processing equipment"
+        "alt": "Patterned sample held beside laboratory processing equipment",
+        "question": "How do molecular contacts and deposited thin films change injection, leakage, and device stability?",
+        "approach": "Use self-assembled monolayers and ALD-grown interlayers or electrodes, then compare electrical response across device structures.",
+        "evidence": "First-author studies report SAM-treated photovoltaic contacts, ALD oxide electrodes for photovoltaic and capacitor devices, and a TiO₂-interlayer optoelectronic memristor.",
+        "relevance": "Contact and dielectric interfaces provide a common design variable across optoelectronic and capacitor platforms.",
+        "papers": ["paper-05", "paper-06", "paper-03"],
+        "future": "Examine how processing conditions and interface defects govern leakage and long-term stability in integrated thin-film devices."
       }
     ],
     "platform": {
       "title": "Flexible, Stretchable & Optoelectronic Devices",
       "description": "Examining electrical variability in printed and stretchable interconnects alongside optoelectronic device interfaces.",
       "image": "assets/images/research/flexible-electronics.jpg",
-      "alt": "Flexible transparent circuit held between gloved hands"
+      "alt": "Flexible transparent circuit held between gloved hands",
+      "question": "Which part of interconnect resistance variation comes from fabrication, and which emerges under deformation?",
+      "approach": "Relate printed-film thickness and trace-to-trace electrical measurements to deformation-dependent resistance changes.",
+      "evidence": "A first-author accepted manuscript analyzes thickness-related variation in liquid-metal-particle stretchable interconnects. Coauthored photovoltaic and photodetector papers form a separate optoelectronic foundation.",
+      "relevance": "Separating process variation from mechanical response helps evaluate flexible electronic reliability.",
+      "papers": ["paper-24", "paper-15"],
+      "future": "Extend this variation-focused approach to other functional electronic interfaces."
     }
   },
   "selectedContributions": [
@@ -46,6 +70,32 @@
     "optoelectronic-memory",
     "molecular-contacts",
     "printed-interconnects"
+  ],
+  "expertise": [
+    {
+      "title": "Molecular and thin-film interfaces",
+      "problem": "How do contact energetics and deposited interlayers change injection and device loss?",
+      "approach": "SAM contact design and ALD oxide or TiO₂ interface engineering, evaluated through device response.",
+      "paper": "paper-05"
+    },
+    {
+      "title": "Defects, transport, and switching",
+      "problem": "Which trap-related processes limit low-power switching and analog update stability?",
+      "approach": "Compare trap-density estimates, electrical switching, retention, and variation after interface changes.",
+      "paper": "paper-03"
+    },
+    {
+      "title": "Device-to-array validation",
+      "problem": "Do states measured in one device remain distinguishable after array addressing and readout?",
+      "approach": "Crossbar evaluation, read-noise analysis, and PCB-integrated ADC/FPGA readout in published memory studies.",
+      "paper": "paper-22"
+    },
+    {
+      "title": "Process variation and reliability",
+      "problem": "How does printed-film nonuniformity affect electrical consistency between flexible traces?",
+      "approach": "Relate film thickness to trace-to-trace resistance and distinguish process variation from deformation response.",
+      "paper": "paper-24"
+    }
   ],
   "outlook": {
     "title": "Research Outlook",

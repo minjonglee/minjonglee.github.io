@@ -1,11 +1,12 @@
 {
   "hero": {
-    "headline": "From Interface Physics to Reliable Electronic Systems.",
-    "description": "I study memory-device physics and reliability through interface and defect engineering, with a focus on electronic and ionic charge transport. My work connects switching mechanisms, variability, and retention to device characterization and array-level validation across semiconductor and emerging electronic platforms."
+    "headline": "Interface and Device Physics for Emerging Electronics.",
+    "description": "I investigate how interfaces, defects, and electronic and ionic transport govern memory-device operation, variability, and reliability. My work connects thin-film and molecular interface engineering with electrical characterization and device-to-array validation across emerging electronic platforms."
   },
   "research": {
     "title": "Research",
-    "headline": "Different platforms. A common physics.",
+    "headline": "Interface control, measured across devices and arrays.",
+    "method": "I combine interface engineering, electrical measurements, and array-level evaluation to trace device behavior back to its physical origin.",
     "areas": [
       {
         "title": "Memory Device Physics & Reliability",

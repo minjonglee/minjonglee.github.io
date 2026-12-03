@@ -246,6 +246,11 @@
                   "type": "string"
                 },
                 {
+                  "name": "method",
+                  "label": "Method",
+                  "type": "text"
+                },
+                {
                   "name": "areas",
                   "label": "Areas",
                   "type": "object",
@@ -997,7 +1002,7 @@
             {
               "name": "expertiseIntro",
               "label": "Expertise Intro",
-              "type": "string"
+              "type": "text"
             },
             {
               "name": "expertise",
@@ -1989,6 +1994,42 @@
                       "label": "Image alternative text",
                       "type": "string",
                       "description": "Describe the image for readers who cannot see it. Required when an image is present."
+                    },
+                    {
+                      "name": "question",
+                      "label": "Question",
+                      "type": "text"
+                    },
+                    {
+                      "name": "approach",
+                      "label": "Scientific approach",
+                      "type": "text"
+                    },
+                    {
+                      "name": "evidence",
+                      "label": "Experimental evidence",
+                      "type": "text"
+                    },
+                    {
+                      "name": "relevance",
+                      "label": "Device relevance",
+                      "type": "text"
+                    },
+                    {
+                      "name": "papers",
+                      "label": "Related publication IDs",
+                      "type": "reference",
+                      "options": {
+                        "collection": "publications",
+                        "multiple": true,
+                        "value": "{fields.id}",
+                        "label": "{primary}"
+                      }
+                    },
+                    {
+                      "name": "future",
+                      "label": "Future",
+                      "type": "text"
                     }
                   ]
                 },
@@ -2040,6 +2081,42 @@
                       "label": "Image alternative text",
                       "type": "string",
                       "description": "Describe the image for readers who cannot see it. Required when an image is present."
+                    },
+                    {
+                      "name": "question",
+                      "label": "Question",
+                      "type": "text"
+                    },
+                    {
+                      "name": "approach",
+                      "label": "Scientific approach",
+                      "type": "text"
+                    },
+                    {
+                      "name": "evidence",
+                      "label": "Experimental evidence",
+                      "type": "text"
+                    },
+                    {
+                      "name": "relevance",
+                      "label": "Device relevance",
+                      "type": "text"
+                    },
+                    {
+                      "name": "papers",
+                      "label": "Related publication IDs",
+                      "type": "reference",
+                      "options": {
+                        "collection": "publications",
+                        "multiple": true,
+                        "value": "{fields.id}",
+                        "label": "{primary}"
+                      }
+                    },
+                    {
+                      "name": "future",
+                      "label": "Future",
+                      "type": "text"
                     }
                   ]
                 },
@@ -2072,6 +2149,42 @@
                       "label": "Image alternative text",
                       "type": "string",
                       "description": "Describe the image for readers who cannot see it. Required when an image is present."
+                    },
+                    {
+                      "name": "question",
+                      "label": "Question",
+                      "type": "text"
+                    },
+                    {
+                      "name": "approach",
+                      "label": "Scientific approach",
+                      "type": "text"
+                    },
+                    {
+                      "name": "evidence",
+                      "label": "Experimental evidence",
+                      "type": "text"
+                    },
+                    {
+                      "name": "relevance",
+                      "label": "Device relevance",
+                      "type": "text"
+                    },
+                    {
+                      "name": "papers",
+                      "label": "Related publication IDs",
+                      "type": "reference",
+                      "options": {
+                        "collection": "publications",
+                        "multiple": true,
+                        "value": "{fields.id}",
+                        "label": "{primary}"
+                      }
+                    },
+                    {
+                      "name": "future",
+                      "label": "Future",
+                      "type": "text"
                     }
                   ]
                 }
@@ -2087,6 +2200,42 @@
                 "value": "{fields.id}",
                 "label": "{primary}"
               }
+            },
+            {
+              "name": "expertise",
+              "label": "Expertise",
+              "type": "object",
+              "list": {
+                "collapsible": true
+              },
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Title",
+                  "type": "string"
+                },
+                {
+                  "name": "problem",
+                  "label": "Problem",
+                  "type": "string"
+                },
+                {
+                  "name": "approach",
+                  "label": "Scientific approach",
+                  "type": "text"
+                },
+                {
+                  "name": "paper",
+                  "label": "Publication ID",
+                  "type": "reference",
+                  "options": {
+                    "collection": "publications",
+                    "multiple": false,
+                    "value": "{fields.id}",
+                    "label": "{primary}"
+                  }
+                }
+              ]
             },
             {
               "name": "outlook",

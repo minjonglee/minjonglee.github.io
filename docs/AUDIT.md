@@ -1,6 +1,14 @@
 # Repository audit and redesign decisions
 
-This is a historical audit from September 2026. For the current site architecture and Pages CMS workflow, see `README.md`.
+The sections below record both the current review and historical redesign work. For the current site architecture and Pages CMS workflow, see `README.md`.
+
+## December 2026 research narrative review
+
+- The static build, Pages CMS editor, and established editorial visual system remain in place. The five-item primary navigation and existing page URLs already make the publication, project, activities, patent, and CV records easy to reach.
+- The home page already presented two verified Advanced Materials studies and separated current findings from future questions. Its opening statement did not name the shared interface and device-physics identity as directly as the underlying work supports. The revised hero and short methods line now connect this identity to electrical characterization and array validation.
+- The four Research areas were previously image-led one-sentence summaries. They now show their scientific questions before optional methods, published evidence, technical relevance, and next questions. A compact Technical Expertise list ties techniques to problems and representative papers; authorship is not treated as proof of independent performance of every method.
+- About distinguishes documented experimental experience from the verified principal-investigator grant. Industry–academic participation remains in Projects with the existing role and technical-relevance fields. Publications, patent facts, awards, author contributions, and quantitative results were not rewritten for branding.
+- The existing supplied images and their paths were retained. No new research photograph or experimental result was inferred from illustrative assets.
 
 Audit performed before implementation, September 25, 2026.
 
