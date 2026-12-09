@@ -57,7 +57,7 @@ The Home hero uses the supplied semiconductor-themed image without a visible cap
 
 Open **Publications → Papers → New**. Enter a unique lowercase **Stable URL ID** such as `new-memory-paper`, Title, Authors in publication order, Journal, Year, Publication status, and author role. **Sort date** starts with today's date and controls the newest-first order in both CMS and the public list. For an older paper, change it to a date in the paper's **Year**; the build checks that the years match. Sort date is an internal ordering key, not a claim about the actual publication date. Enter only verified Volume, Issue, Pages, Article number, publication dates, and DOI values. `†` and `*` can remain in the Authors field. A DOI alone creates a `https://doi.org/` link. Home features are explicitly chosen in the Home page editor.
 
-The public Papers list and web CV show only **Accepted, In Press, ASAP, Early View, Online Published, and Published** records. **Manuscript, Submitted, Under Review, and In Revision** records can stay editable in CMS but do not appear publicly. The public list currently has 23 records: 7 first- or co-first-author and 16 co-authored. These counts update automatically in the generated pages. The metadata line combines Journal, Year, and available bibliographic fields without changing how they are stored. The downloadable October 2026 PDF is the owner's original and may predate newer web records; replace it only with a revised PDF supplied by the owner.
+The public Papers list and web CV show only **Accepted, In Press, ASAP, Early View, Online Published, and Published** records. **Manuscript, Submitted, Under Review, and In Revision** records can stay editable in CMS but do not appear publicly. Publication counts update automatically in the generated pages. The metadata line combines Journal, Year, and available bibliographic fields without changing how they are stored.
 
 ### Add other records
 
@@ -87,7 +87,7 @@ node scripts/stage-site.mjs
 
 To preview, run `node scripts/serve.mjs` and open <http://127.0.0.1:8765/>. Stop with `Ctrl+C`. The build regenerates the root HTML; edit JSON and templates, not generated HTML. `.site/` contains only deployment files.
 
-The web CV (`cv.html`) updates with every build. The PDF at `assets/min-jong-lee-cv.pdf` was generated on 22 November 2026 from the same Pages CMS records. The owner's original `MJL_CV_20261001.pdf` remains at its source location outside this repository. After editing CV facts in CMS, regenerate and review the PDF locally with `python scripts/build_cv.py --generated-date YYYY-MM-DD`, then commit the revised PDF with the content update. This exporter needs Python 3, ReportLab, and Korean-capable TrueType fonts (Windows Malgun fonts are the default). GitHub Actions does not regenerate PDFs. You can also upload an approved PDF through **About → Profile → CV PDF file**.
+The web CV (`cv.html`) updates with every build. The PDF at `assets/min-jong-lee-cv.pdf` is generated from the same Pages CMS records. The owner's original `MJL_CV_20261001.pdf` remains at its source location outside this repository. After editing CV facts in CMS, regenerate and review the PDF locally with `python scripts/build_cv.py --generated-date YYYY-MM-DD`, then commit the revised PDF with the content update. This exporter needs Python 3, ReportLab, and Korean-capable TrueType fonts (Windows Malgun fonts are the default). GitHub Actions does not regenerate PDFs. You can also upload an approved PDF through **About → Profile → CV PDF file**.
 
 ## Deployment and files
 
