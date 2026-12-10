@@ -30,7 +30,7 @@ assert.equal(data.experience.length,1);
 assert.equal(data.awards.length,6);
 assert.equal(data.projects.length,9);
 assert.equal(new Set(data.projects.map(item=>item.title.trim().toLocaleLowerCase())).size,data.projects.length,'duplicate project titles');
-assert.equal(data.patents.length,9);
+assert.equal(data.patents.length,11);
 for(const item of data.education) assert.ok(pages.about.includes(item.degree),`education missing: ${item.id}`);
 assert.ok(!pages.about.includes('id="experience"'),'Duplicate current position should be omitted from About');
 for(const item of data.awards) assert.ok(pages.about.includes(item.title),`honor missing: ${item.id}`);
@@ -60,8 +60,10 @@ for(const item of data.patents) {
   assert.ok(item.applicationDate||item.registrationDate,`patent date missing: ${item.id}`);
 }
 assert.ok(pages.patents.includes('10-2024-0060762'));
-assert.ok(pages.patents.includes('MIM 커패시터'));
-assert.ok(pages.patents.includes('Overseas jurisdictions: <span class="patent-overseas-codes">US · CN · TW</span>')&&pages.patents.includes('No. 19/002,282'),'Unverified overseas jurisdictions must stay distinct from the documented US application');
+const semiconductorFamily=pages.patents.split('>Semiconductor device</h3>')[1].split('</article>')[0];
+for(const value of ['반도체 장치','10-2024-0060762','US · CN · TW','2024.12.26 · No. 19/002,282','2024.12.26 · No. 202411936758.6','2025.02.07 · No. 114104555']){
+  assert.ok(semiconductorFamily.includes(value),`Semiconductor device family is missing ${value}`);
+}
 assert.ok(!pages.patents.includes('Also listed in'),'Unverified overseas jurisdictions should appear as compact country codes');
 assert.ok(pages.patents.includes('10-2026-0214010')&&!pages.patents.includes('Descriptive English translation'),'The new chiral application should appear without a translation note');
 assert.ok(pages.patents.includes('10-3029711')&&pages.patents.includes('10-2025-0091536'),'The registered PVA patent must retain registration and application identifiers');
@@ -72,11 +74,11 @@ assert.equal(pvaPatent.status,'Registered');
 assert.equal(pvaPatent.registrationDate,'2026-10-01');
 for(const status of ['all','registered','application']) assert.ok(pages.patents.includes(`data-patent-filter="${status}"`));
 assert.ok(pages.patents.includes('id="patent-search"'));
-assert.equal((pages.patents.match(/class="output-entry patent-family-entry"/g)||[]).length,7);
-assert.equal((pages.patents.match(/class="patent-filing patent-filing-(?:domestic|overseas)" id="patent-/g)||[]).length,9);
+assert.equal((pages.patents.match(/class="output-entry patent-family-entry"/g)||[]).length,6);
+assert.equal((pages.patents.match(/class="patent-filing patent-filing-(?:domestic|overseas)" id="patent-/g)||[]).length,11);
 assert.ok(!pages.patents.includes('class="output-year"')&&!pages.patents.includes('data-patent-year'),'Patents should be one continuous list');
 const patentIds=[...pages.patents.matchAll(/class="patent-filing patent-filing-(?:domestic|overseas)" id="([^"]+)"/g)].map(match=>match[1]);
-assert.deepEqual(patentIds,['patent-09','patent-06','patent-01','patent-02','patent-03','patent-04','patent-07','patent-05','patent-08'],'Patents should follow the latest registration or application date within confirmed families');
+assert.deepEqual(patentIds,['patent-09','patent-06','patent-01','patent-02','patent-03','patent-08','patent-04','patent-10','patent-11','patent-07','patent-05'],'Patent families should follow their latest filing or registration, with the domestic record first');
 assert.equal((pages.patents.match(/>Multifunctional low-power optoelectronic memristors<\/h3>/g)||[]).length,1,'Confirmed KR and US filings should share one family heading');
 assert.equal((pages.patents.match(/>Method of manufacturing semiconductor memory devices<\/h3>/g)||[]).length,1,'Confirmed KR and US memory filings should share one family heading');
 assert.ok(!pages.conferences.includes('class="output-entry conference-entry"'));

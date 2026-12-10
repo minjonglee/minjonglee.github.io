@@ -12,7 +12,7 @@ vm.runInNewContext(fs.readFileSync(path.join(defaultRoot,'content.js'),'utf8'),c
 const previous=context.window.SITE_CONTENT;
 const current=loadContent();
 for(const name of ['publications','projects','patents','awards','topics']){
-  if(name==='patents') assert.equal(current[name].length,previous[name].length+1,'The new chiral application should be the only added patent');
+  if(name==='patents') assert.equal(current[name].length,previous[name].length+3,'The chiral application and two overseas filings should supplement the migrated patents');
   else if(name!=='publications') assert.equal(current[name].length,previous[name].length,`${name} count changed unexpectedly`);
   for(const item of previous[name]){
     if(name==='publications'&&!isPublicationVisible(item)) continue;

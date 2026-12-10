@@ -1,0 +1,20 @@
+{
+  "id": "patent-10",
+  "status": "Application",
+  "title": "Semiconductor device",
+  "englishTitle": "Semiconductor device",
+  "inventors": "김태균, 심재원, 이민종",
+  "jurisdiction": "CN",
+  "country": "CN",
+  "familyId": "semiconductor-device",
+  "familyTitle": "Semiconductor device",
+  "applicationNumber": "202411936758.6",
+  "applicationDate": "2024-12-26",
+  "sortDate": "2024-12-26",
+  "externalUrl": "https://patents.google.com/patent/CN120936042A/zh",
+  "tags": ["SEMICONDUCTOR"],
+  "relatedResearch": "integration",
+  "order": 10,
+  "visible": true,
+  "featured": false
+}

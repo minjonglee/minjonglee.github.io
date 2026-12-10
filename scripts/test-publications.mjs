@@ -101,7 +101,7 @@ assert.ok(!page.includes('publication-manuscripts')&&!page.includes('A manuscrip
 assert.ok(page.indexOf('>2026</h2>')<page.indexOf('>2025</h2>'));
 assert.ok(page.includes('id="publication-search"')&&page.includes('id="publication-year-filter"'));
 const reviewRow=page.split('id="paper-25"')[1].split('</article>')[0];
-assert.ok(reviewRow.includes('2026 (Accepted)')&&reviewRow.includes('https://doi.org/10.1039/D6NH00418K')&&!reviewRow.includes('publication-author-role'),'Accepted Nanoscale Horizons paper should show its DOI without a first-author badge');
+assert.ok(reviewRow.includes('2027 (Accepted)')&&reviewRow.includes('https://doi.org/10.1039/D6NH00418K')&&!reviewRow.includes('publication-author-role'),'Accepted Nanoscale Horizons paper should show its DOI without a first-author badge');
 const expectedIds=['paper-25','paper-24','paper-22','paper-07','paper-23','paper-08','paper-09','paper-10','paper-11','paper-02','paper-03','paper-12','paper-13','paper-14','paper-15','paper-16','paper-17','paper-04','paper-05','paper-18','paper-19','paper-20','paper-21','paper-06'];
 assert.deepEqual([...page.matchAll(/class="publication-item" id="([^"]+)"/g)].map(match=>match[1]),expectedIds,'New paper should lead while preserving legacy published order');
 console.log(`Preserved published legacy records and verified ${visiblePapers.length} visible papers, CMS fields, metadata, and status filtering.`);

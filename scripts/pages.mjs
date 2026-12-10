@@ -18,6 +18,7 @@ const projectPeriod = p => {
 };
 const patentCountry=value=>({Korea:'KR',Republic:'KR',China:'CN',Taiwan:'TW','United States':'US'}[String(value??'').trim()]||String(value??'').trim());
 const patentNumber=value=>String(value??'').replace(/^(\d{2}\/)(\d{3})(\d{3})$/,'$1$2,$3');
+const byOverseasCountry=(a,b)=>Number(b==='US')-Number(a==='US')||a.localeCompare(b);
 const projectEntry = (d,p,inlineCase=false) => {
   const study=p.caseStudyId?d.researchProjects.find(item=>item.id===p.caseStudyId):null;
   const links=[study&&!inlineCase?textLink(`#${p.caseStudyId}`,'Research detail'):'',...(p.relatedResearch??[]).map(id=>d.research.some(item=>item.id===id)?textLink(`research.html#${id}`,'Research area'):''),...(p.relatedPublications??[]).map(id=>d.publications.some(item=>item.id===id)?textLink(`publications.html#${id}`,'Related paper'):''),p.externalUrl?textLink(p.externalUrl,'Project link'):''].filter(Boolean).join('');
@@ -101,7 +102,7 @@ export function patents(d) {
     const overseasCodes=[...new Set([
       ...family.filings.map(p=>patentCountry(p.country||p.jurisdiction||'')),
       ...family.filings.flatMap(p=>String(p.jurisdiction||'').split(/\s*[·,]\s*/).map(patentCountry))
-    ])].filter(country=>country&&country!=='KR');
+    ])].filter(country=>country&&country!=='KR').sort(byOverseasCountry);
     const search=[family.title,original,first.inventors,...overseasCodes,...family.filings.flatMap(p=>[p.title,p.englishTitle,p.status,p.country,p.jurisdiction,p.applicationNumber,patentNumber(p.applicationNumber),p.registrationNumber,patentNumber(p.registrationNumber)])].filter(Boolean).join(' ').toLocaleLowerCase();
     const filing=p=>{
       const registered=['Registered','Granted'].includes(p.status);
@@ -111,7 +112,9 @@ export function patents(d) {
       return `<div class="patent-filing patent-filing-${country==='KR'?'domestic':'overseas'}" id="${e(p.id)}" data-patent-status="${registered?'registered':'application'}"><p class="patent-filing-heading"><span class="patent-filing-country">${e(country)}</span>${country==='KR'?' · ':' '}${e(country==='KR'?p.status:p.status.toLowerCase())}${date?` · ${e(date)}`:''}${identifier?` · No. ${e(identifier)}`:''}</p>${p.externalUrl?textLink(p.externalUrl,'Patent record'):''}</div>`;
     };
     const domestic=family.filings.filter(p=>patentCountry(p.country||p.jurisdiction||'')==='KR');
-    const overseas=family.filings.filter(p=>patentCountry(p.country||p.jurisdiction||'')!=='KR');
+    const overseas=family.filings
+      .filter(p=>patentCountry(p.country||p.jurisdiction||'')!=='KR')
+      .sort((a,b)=>byOverseasCountry(patentCountry(a.country||a.jurisdiction),patentCountry(b.country||b.jurisdiction)));
     const filings=`${domestic.map(filing).join('')}${overseasCodes.length?`<div class="patent-overseas"><p class="patent-overseas-list">Overseas jurisdictions: <span class="patent-overseas-codes">${e(overseasCodes.join(' · '))}</span></p><div class="patent-overseas-records">${overseas.map(filing).join('')}</div></div>`:''}`;
     return `<article class="output-entry patent-family-entry" data-patent-search="${e(search)}"><div class="patent-identity"><h3 class="output-title">${e(family.title)}${first.englishTitleNote?` <span class="patent-english-note">${e(first.englishTitleNote)}</span>`:''}</h3>${original?`<p class="patent-original" lang="ko">${e(original)}</p>`:''}<p class="output-authors" lang="ko">${e(first.inventors)}</p></div><div class="patent-filings">${filings}</div>${first.assignee?`<p class="patent-extra">Assignee: ${e(first.assignee)}</p>`:''}${first.description?`<p class="output-description">${e(first.description)}</p>`:''}</article>`;
   };
