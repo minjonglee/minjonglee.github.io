@@ -61,9 +61,11 @@ for(const item of data.patents) {
 }
 assert.ok(pages.patents.includes('10-2024-0060762'));
 const semiconductorFamily=pages.patents.split('>Semiconductor device</h3>')[1].split('</article>')[0];
-for(const value of ['반도체 장치','10-2024-0060762','US · CN · TW','2024.12.26 · No. 19/002,282','2024.12.26 · No. 202411936758.6','2025.02.07 · No. 114104555']){
+for(const value of ['반도체 장치','10-2024-0060762','19/002,282','202411936758.6','114104555','2024.12.26','2025.02.07']){
   assert.ok(semiconductorFamily.includes(value),`Semiconductor device family is missing ${value}`);
 }
+assert.equal((semiconductorFamily.match(/class="patent-filing-status"/g)||[]).length,1,'A shared status should appear once per family');
+assert.match(pages.patents,/Additional jurisdictions: <strong>TW<\/strong>/);
 assert.ok(!pages.patents.includes('Also listed in'),'Unverified overseas jurisdictions should appear as compact country codes');
 assert.ok(pages.patents.includes('10-2026-0214010')&&!pages.patents.includes('Descriptive English translation'),'The new chiral application should appear without a translation note');
 assert.ok(pages.patents.includes('10-3029711')&&pages.patents.includes('10-2025-0091536'),'The registered PVA patent must retain registration and application identifiers');

@@ -68,7 +68,7 @@ export function publications(d) {
   const years=[...new Set(published.map(p=>p.year))].sort((a,b)=>b-a);
   const allYears=[...new Set(published.map(p=>p.year))].sort((a,b)=>b-a);
   return `${outputHero(page.hero.title,page.hero.description)}${publicationsTabs(d,'publications.html')}
-  <section class="shell publications-section" id="publications" aria-label="Publication list"><div class="publication-controls"><label class="sr-only" for="publication-search">Search publications</label><input id="publication-search" type="search" placeholder="Search title, author, journal or year" autocomplete="off"><label class="sr-only" for="publication-year-filter">Filter by year</label><select id="publication-year-filter"><option value="all">All years</option>${allYears.map(year=>`<option value="${e(year)}">${e(year)}</option>`).join('')}</select></div><p class="publication-count" id="publication-count" role="status" aria-live="polite">${published.length} publications · ${published.filter(p=>p.firstAuthor||p.coFirstAuthor||p.type==='first').length} first/co-first-author papers</p><div id="publication-list">${years.map(year=>`<section class="publication-year" data-year-group><h2>${e(year)}</h2>${published.filter(p=>p.year===year).map(p=>publication(d,p)).join('')}</section>`).join('')}</div><p id="publication-empty" class="publication-empty" hidden>No publications match this search and year.</p><p class="record-note">${e(d.notes.authors)}</p></section>`;
+  <section class="shell publications-section" id="publications" aria-label="Publication list"><div class="publication-controls"><label class="sr-only" for="publication-search">Search publications</label><input id="publication-search" type="search" placeholder="Search title, author, journal or year" autocomplete="off"><label class="sr-only" for="publication-year-filter">Filter by year</label><select id="publication-year-filter"><option value="all">All years</option>${allYears.map(year=>`<option value="${e(year)}">${e(year)}</option>`).join('')}</select></div><p class="publication-count" id="publication-count" role="status" aria-live="polite">${published.length} publications · ${published.filter(authorRoleLabel).length} first-author papers</p><div id="publication-list">${years.map(year=>`<section class="publication-year" data-year-group><h2>${e(year)}</h2>${published.filter(p=>p.year===year).map(p=>publication(d,p)).join('')}</section>`).join('')}</div><p id="publication-empty" class="publication-empty" hidden>No publications match this search and year.</p><p class="record-note">${e(d.notes.authors)}</p></section>`;
 }
 
 export function projects(d) {
@@ -99,24 +99,29 @@ export function patents(d) {
   const entry=family=>{
     const first=family.filings[0];
     const original=family.filings.find(p=>/[가-힣]/.test(p.title||''))?.title||(first.englishTitle&&first.title!==first.englishTitle?first.title:'');
-    const overseasCodes=[...new Set([
-      ...family.filings.map(p=>patentCountry(p.country||p.jurisdiction||'')),
-      ...family.filings.flatMap(p=>String(p.jurisdiction||'').split(/\s*[·,]\s*/).map(patentCountry))
-    ])].filter(country=>country&&country!=='KR').sort(byOverseasCountry);
-    const search=[family.title,original,first.inventors,...overseasCodes,...family.filings.flatMap(p=>[p.title,p.englishTitle,p.status,p.country,p.jurisdiction,p.applicationNumber,patentNumber(p.applicationNumber),p.registrationNumber,patentNumber(p.registrationNumber)])].filter(Boolean).join(' ').toLocaleLowerCase();
+    const records=family.filings.map(p=>({...p,code:patentCountry(p.country||p.jurisdiction||'')}));
+    const recordedCodes=new Set(records.map(p=>p.code));
+    const additionalCodes=[...new Set(records.flatMap(p=>String(p.jurisdiction||'').split(/\s*[·,]\s*/).map(patentCountry)))]
+      .filter(code=>code&&!recordedCodes.has(code)).sort(byOverseasCountry);
+    const search=[family.title,original,first.inventors,...additionalCodes,...records.flatMap(p=>[p.title,p.englishTitle,p.status,p.code,p.jurisdiction,p.applicationNumber,p.applicationNumber?.replaceAll(',',''),patentNumber(p.applicationNumber),p.registrationNumber,patentNumber(p.registrationNumber)])].filter(Boolean).join(' ').toLocaleLowerCase();
     const filing=p=>{
       const registered=['Registered','Granted'].includes(p.status);
-      const country=patentCountry(p.country||p.jurisdiction||'');
-      const identifier=patentNumber(registered?p.registrationNumber||p.applicationNumber:p.applicationNumber||p.registrationNumber);
-      const date=patentRecordDate(p).replaceAll('-','.');
-      return `<div class="patent-filing patent-filing-${country==='KR'?'domestic':'overseas'}" id="${e(p.id)}" data-patent-status="${registered?'registered':'application'}"><p class="patent-filing-heading"><span class="patent-filing-country">${e(country)}</span>${country==='KR'?' · ':' '}${e(country==='KR'?p.status:p.status.toLowerCase())}${date?` · ${e(date)}`:''}${identifier?` · No. ${e(identifier)}`:''}</p>${p.externalUrl?textLink(p.externalUrl,'Patent record'):''}</div>`;
+      const identifier=patentNumber(registered?patentIdentifier(p):p.applicationNumber||patentIdentifier(p));
+      const date=patentRecordDate(p);
+      const number=p.externalUrl
+        ? `<a href="${e(p.externalUrl)}" aria-label="${e(`${p.code} patent record ${identifier}`)}">${e(identifier||'Record')}</a>`
+        : e(identifier);
+      return `<div class="patent-filing patent-filing-${p.code==='KR'?'domestic':'overseas'}" id="${e(p.id)}"><p class="patent-filing-id"><span class="patent-filing-country">${e(p.code)}</span> ${number}</p>${date?`<time datetime="${e(date)}">${e(date.replaceAll('-','.'))}</time>`:''}</div>`;
     };
-    const domestic=family.filings.filter(p=>patentCountry(p.country||p.jurisdiction||'')==='KR');
-    const overseas=family.filings
-      .filter(p=>patentCountry(p.country||p.jurisdiction||'')!=='KR')
-      .sort((a,b)=>byOverseasCountry(patentCountry(a.country||a.jurisdiction),patentCountry(b.country||b.jurisdiction)));
-    const filings=`${domestic.map(filing).join('')}${overseasCodes.length?`<div class="patent-overseas"><p class="patent-overseas-list">Overseas jurisdictions: <span class="patent-overseas-codes">${e(overseasCodes.join(' · '))}</span></p><div class="patent-overseas-records">${overseas.map(filing).join('')}</div></div>`:''}`;
-    return `<article class="output-entry patent-family-entry" data-patent-search="${e(search)}"><div class="patent-identity"><h3 class="output-title">${e(family.title)}${first.englishTitleNote?` <span class="patent-english-note">${e(first.englishTitleNote)}</span>`:''}</h3>${original?`<p class="patent-original" lang="ko">${e(original)}</p>`:''}<p class="output-authors" lang="ko">${e(first.inventors)}</p></div><div class="patent-filings">${filings}</div>${first.assignee?`<p class="patent-extra">Assignee: ${e(first.assignee)}</p>`:''}${first.description?`<p class="output-description">${e(first.description)}</p>`:''}</article>`;
+    const statuses=[...new Set(records.map(p=>p.status))];
+    const filings=statuses.map(status=>{
+      const filter=['Registered','Granted'].includes(status)?'registered':'application';
+      const group=records.filter(p=>p.status===status)
+        .sort((a,b)=>Number(b.code==='KR')-Number(a.code==='KR')||byOverseasCountry(a.code,b.code));
+      return `<div class="patent-status-group" data-patent-status="${filter}"><p class="patent-filing-status">${e(status)}</p><div class="patent-filing-grid">${group.map(filing).join('')}</div></div>`;
+    }).join('');
+    const additional=additionalCodes.length?`<p class="patent-additional">Additional jurisdictions: <strong>${e(additionalCodes.join(' · '))}</strong></p>`:'';
+    return `<article class="output-entry patent-family-entry" data-patent-search="${e(search)}"><div class="patent-identity"><h3 class="output-title">${e(family.title)}${first.englishTitleNote?` <span class="patent-english-note">${e(first.englishTitleNote)}</span>`:''}</h3>${original?`<p class="patent-original" lang="ko">${e(original)}</p>`:''}<p class="output-authors" lang="ko">${e(first.inventors)}</p>${first.assignee?`<p class="patent-extra">Assignee: ${e(first.assignee)}</p>`:''}${first.description?`<p class="output-description">${e(first.description)}</p>`:''}</div><div class="patent-filings">${filings}${additional}</div></article>`;
   };
   return `${outputHero('Patents',page.hero.description)}${publicationsTabs(d,'patents.html')}<section class="shell output-section"><div class="patent-controls"><label class="sr-only" for="patent-search">Search patents</label><input id="patent-search" type="search" placeholder="Search title, inventor, country or number" autocomplete="off"><div class="patent-filters" role="group" aria-label="Filter patents by status"><button type="button" data-patent-filter="all" aria-pressed="true">All</button><button type="button" data-patent-filter="registered" aria-pressed="false">Registered</button><button type="button" data-patent-filter="application" aria-pressed="false">Application</button></div></div><div class="output-list patent-list">${[...families.values()].map(entry).join('')}</div><p class="output-empty" id="patent-empty" hidden>No patents match this filter.</p><p class="record-note">${e(page.intro)}</p></section>`;
 }

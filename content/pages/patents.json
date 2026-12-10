@@ -4,7 +4,7 @@
     "title": "Patents & technology translation.",
     "description": "Registered patents and applications connected to electronic materials and devices."
   },
-  "intro": "Patent family lists the jurisdictions; Shown filing identifies the specific application number displayed.",
+  "intro": "Each patent family groups filings by status. Linked numbers open the corresponding patent record.",
   "registeredTitle": "Registered patents",
   "applicationsTitle": "Applications"
 }

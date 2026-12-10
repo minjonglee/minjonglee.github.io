@@ -12,7 +12,7 @@
   "whatIControl": "Optical helicity · electrical programming conditions",
   "whatIMeasure": "Retained conductance · read-noise-limited state capacity · retention · array response",
   "whyItMatters": "An optical input can become a persistent analog state rather than a transient polarization-sensitive response.",
-  "findings": "A co-first-author Advanced Materials study demonstrated 72 distinguishable conductance states retained for 10⁶ s. A separate read-noise analysis predicted a capacity of 72.3 levels; a 7×7 device array was evaluated for computing.",
+  "findings": "An Advanced Materials study demonstrated 72 distinguishable conductance states retained for 10⁶ s. A separate read-noise analysis predicted a capacity of 72.3 levels; a 7×7 device array was evaluated for computing.",
   "metrics": [
     {"value": "72", "label": "Experimentally distinct states"},
     {"value": "10⁶ s", "label": "State retention"},

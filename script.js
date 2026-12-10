@@ -43,7 +43,7 @@
       list.querySelectorAll('[data-year-group]').forEach(group => {
         group.hidden = ![...group.querySelectorAll('.publication-item')].some(row => !row.hidden);
       });
-      count.textContent = `${visible} ${visible === 1 ? 'record' : 'records'} shown · ${firstAuthors} first/co-first-author papers`;
+      count.textContent = `${visible} ${visible === 1 ? 'record' : 'records'} shown · ${firstAuthors} first-author papers`;
       if (empty) empty.hidden = visible !== 0;
     };
     search.addEventListener('input', update);
@@ -59,14 +59,11 @@
       const query = search?.value.trim().toLocaleLowerCase() || '';
       for (const family of families) {
         const matches = family.dataset.patentSearch.includes(query);
-        const filings = [...family.querySelectorAll('.patent-filing')];
-        filings.forEach(filing => { filing.hidden = !matches || filter !== 'all' && filing.dataset.patentStatus !== filter; });
-        family.hidden = !filings.some(filing => !filing.hidden);
-        const overseas = family.querySelector('.patent-overseas');
-        if (overseas) {
-          const recorded = [...overseas.querySelectorAll('.patent-filing')];
-          overseas.hidden = family.hidden || recorded.length > 0 && !recorded.some(filing => !filing.hidden);
-        }
+        const groups = [...family.querySelectorAll('.patent-status-group')];
+        groups.forEach(group => { group.hidden = !matches || filter !== 'all' && group.dataset.patentStatus !== filter; });
+        family.hidden = groups.every(group => group.hidden);
+        const additional = family.querySelector('.patent-additional');
+        if (additional) additional.hidden = filter === 'registered';
       }
       if (empty) empty.hidden = families.some(family => !family.hidden);
     };

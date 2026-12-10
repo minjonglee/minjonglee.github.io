@@ -93,7 +93,7 @@ for number,p in enumerate(published,1):
     if pages: details.append('pp. ' + str(pages))
     if p.get('articleNumber'): details.append('Article ' + str(p['articleNumber']))
     if p.get('eLocationId'): details.append('eLocation ' + str(p['eLocationId']))
-    role = 'Co-first author (equal contribution)' if p.get('coFirstAuthor') else 'First author' if p.get('firstAuthor') or p.get('type') == 'first' else ''
+    role = 'First author' if p.get('coFirstAuthor') or p.get('firstAuthor') or p.get('type') == 'first' else ''
     text=f'<b>{number}.</b> {author(p["authors"])}. “{esc(p["title"])}.” <b>{esc(p.get("journalName") or p.get("journal", ""))}</b> ({esc(" · ".join(details))}).'
     if role: text += ' <b>[' + esc(role) + ']</b>'
     doi_value = p.get('doi', '')

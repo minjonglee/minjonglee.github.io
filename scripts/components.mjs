@@ -10,7 +10,7 @@ export const textLink = (href, label, extra = '') => `<a class="text-link" href=
 export const tags = values => `<ul class="tags" aria-label="Topics">${values.map(x => `<li>${e(x)}</li>`).join('')}</ul>`;
 export const label = text => `<p class="eyebrow">${e(text)}</p>`;
 export const authors = text => e(text).replaceAll('Min Jong Lee', '<strong>Min Jong Lee</strong>');
-export const authorRoleLabel = p => p.coFirstAuthor ? 'Co-first author' : p.firstAuthor || p.type==='first' ? 'First author' : '';
+export const authorRoleLabel = p => p.coFirstAuthor || p.firstAuthor || p.type==='first' ? 'First author' : '';
 export const publicationBadgeLabel = authorRoleLabel;
 export const patentIdentifier = p => p.registrationNumber || p.applicationNumber || p.number || '';
 export const patentRecordDate = p => p.registrationDate || p.applicationDate || p.date || '';
